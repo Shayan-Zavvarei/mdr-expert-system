@@ -78,10 +78,22 @@ existing lesson instead of adding a duplicate. If the discipline has no skill ye
 propose adding it to `disciplines.yaml` and generating it with the new-discipline
 skill.
 
+Also look at the open assumptions in `shared/` (marked "to be confirmed", e.g. the
+meaning of POI `AFD` or status `COM`). If this case's real documents settle one,
+propose the correction with the case id as evidence.
+
 Show all proposals together and apply only the ones the user approves. Afterwards,
 list the changed files and suggest a commit message. Do not commit unless asked.
 
-## 6. Remind about the next run
+## 6. Free the disk space
+
+Disk space is tight. Once the score is recorded and the lessons are applied (or
+declined), delete the case's source documents: everything under `submission/` and
+`actual/` except `actual/normalized.json`. Keep `case.yaml`, `claude/`,
+`calibration.md` and `calibration.json`, which are small and are the case's record.
+Tell the user in one line what was deleted.
+
+## 7. Remind about the next run
 
 Re-reviewing this same case now would not be blind. To check that the lessons helped,
 review a **different** case of the same discipline in a new session.

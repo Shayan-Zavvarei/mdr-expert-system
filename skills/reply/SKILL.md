@@ -49,6 +49,7 @@ REJ, see `shared/review-codes.md`).
 - The discipline skill `skills/<id>/`: its SKILL.md, then `checklist.md`,
   `reply-patterns.md` and `lessons.md` under its `references/`. If the discipline has
   no skill, say so and continue with the shared files.
+- `private/projects/<PRJ>.md`, if it exists for this project (project-only facts).
 
 ## 4. Reply
 

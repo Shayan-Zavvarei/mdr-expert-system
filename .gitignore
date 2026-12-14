@@ -3,6 +3,7 @@
 cases/*
 !cases/README.md
 private/*
+*.zip
 !private/README.md
 
 # Local scratch and exports

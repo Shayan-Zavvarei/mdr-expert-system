@@ -32,14 +32,14 @@ def existing_numbers(cases_dir: Path, prefix: str) -> list[int]:
     return [int(m.group(1)) for d in cases_dir.glob(f"{prefix}-*") if (m := pattern.match(d.name))]
 
 
-def copy_in(files: list[str], dest: Path) -> list[str]:
+def copy_in(files: list[str], dest: Path, move: bool = False) -> list[str]:
     dest.mkdir(parents=True, exist_ok=True)
     names = []
     for f in files or []:
         src = Path(f).expanduser()
         if not src.is_file():
             sys.exit(f"Not a file: {src}")
-        shutil.copy2(src, dest / src.name)
+        (shutil.move if move else shutil.copy2)(str(src), str(dest / src.name))
         names.append(src.name)
     return names
 
@@ -58,6 +58,7 @@ def main() -> None:
     ap.add_argument("--comments", nargs="*", default=[], help="real comment sheet(s) / letter / marked-up PDF")
     ap.add_argument("--replies", nargs="*", default=[], help="real reply sheet(s) / letter")
     ap.add_argument("--cases-dir", default="cases")
+    ap.add_argument("--move", action="store_true", help="move the files instead of copying (saves disk space)")
     args = ap.parse_args()
 
     disc = find_discipline(args.discipline)
@@ -81,9 +82,9 @@ def main() -> None:
 
     root.mkdir()
     (root / "claude").mkdir()
-    submission = copy_in(args.submission, root / "submission")
-    comments = copy_in(args.comments, root / "actual" / "comments")
-    replies = copy_in(args.replies, root / "actual" / "replies")
+    submission = copy_in(args.submission, root / "submission", args.move)
+    comments = copy_in(args.comments, root / "actual" / "comments", args.move)
+    replies = copy_in(args.replies, root / "actual" / "replies", args.move)
 
     dump_yaml(
         {

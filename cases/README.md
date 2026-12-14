@@ -42,3 +42,7 @@ key it has already seen.
 Mark about one case in five as `holdout: true`. Holdout cases are scored but never
 used to write lessons. They show whether the skills are really improving or only
 memorizing the cases they were taught from.
+
+The skills are meant for future projects, so the strongest test is a project they
+never learned from. When cases from a second project arrive, keep a few of its
+documents entirely as holdout (`--holdout yes`) before writing any lesson from it.

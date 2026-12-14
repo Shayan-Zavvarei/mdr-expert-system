@@ -66,3 +66,9 @@ sheets during calibration; the project's own usage beats this list.
 | Single-line diagram (SLD)             | دیاگرام تک‌خطی                     |
 | Fire compartment                      | ناحیه‌ی آتش / بخش‌بندی حریق        |
 | Means of egress                       | راه خروج                           |
+| Conceptual / Basic / Detail design phase | فاز صفر / فاز یک / فاز دو        |
+| Comment sheet                         | اظهار نظر / کامنت‌شیت               |
+| Earth pit / woven copper basket electrode | چاه ارت / سبد مسی بافته         |
+| Soundproof canopy (generator)         | کانوپی کاهنده‌ی صدا                 |
+| Buried fuel storage tank              | مخزن سوخت دفنی                      |
+| Fire-resistant cable (IEC 60331)      | کابل مقاوم در برابر آتش (نه کندسوز) |

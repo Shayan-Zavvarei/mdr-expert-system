@@ -20,8 +20,9 @@ decide what to change in the skills:
 |-----------------|------------------------------------------------------------------------|--------------------|
 | checklist-gap   | A check that belongs in the discipline checklist was not there               | checklist          |
 | knowledge-gap   | A code requirement or technical rule Claude did not apply               | checklist / lesson |
-| reviewer-habit  | What this client or reviewer always asks for, not a technical necessity | lessons.md         |
+| house-practice  | How the reviewing company always reviews: its standards and preferences, beyond the codes | checklist / lessons.md |
 | missed-in-doc   | The information was in the document; Claude read past it                | review procedure   |
+| project-specific| Depends on this project's design basis, contract or client requirements | `private/projects/<PRJ>.md`; counts as not-inferable unless that file already said it |
 | not-inferable   | Needs information Claude did not have (other documents, site visits, meetings, earlier correspondence) | nothing; excluded from the second recall |
 
 Then go through **Claude's** comments that matched nothing:

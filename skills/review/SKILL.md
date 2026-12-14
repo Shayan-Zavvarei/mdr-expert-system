@@ -54,6 +54,9 @@ is reviewed with each relevant discipline skill.
   `comment-patterns.md` and `lessons.md` under its `references/`. If the discipline
   has no skill, say so and continue with the shared files.
 - `shared/glossary.fa-en.md` when writing in Persian or translating terms.
+- `private/projects/<PRJ>.md` in the current working directory, if it exists for the
+  project code in the document number: that project's design basis and client
+  requirements. It applies to this project only; never carry it into lessons.
 
 ## 4. Review
 

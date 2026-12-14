@@ -42,9 +42,9 @@ construction detail is a Major comment in DD and noise in CD.
 
 | Code | Phase (en)          | فاز (fa)          | What the phase must settle                                                 | Typical documents                          |
 |------|---------------------|-------------------|----------------------------------------------------------------------------|--------------------------------------------|
-| CD   | Conceptual Design   | طراحی مفهومی      | The concept and main options per discipline; feasibility                   | One concept report (RP) per discipline     |
-| BD   | Basic Design        | طراحی پایه        | Main systems and dimensions, design criteria, preliminary sizing           | Basic design report (RP), schematic diagrams (DIA), preliminary model/drawings (DWG) |
-| DD   | Detail Design       | طراحی تفصیلی      | Everything needed to build, coordinated between disciplines                | Plans, elevations, sections, details (DWG), calculation notes (CAL), schedules, MTO, final model |
+| CD   | Conceptual Design   | طراحی مفهومی (فاز صفر) | The concept and main options per discipline; feasibility                   | One concept report (RP) per discipline     |
+| BD   | Basic Design        | طراحی پایه (فاز یک) | Main systems and dimensions, design criteria, preliminary sizing           | Basic design report (RP), schematic diagrams (DIA), preliminary model/drawings (DWG) |
+| DD   | Detail Design       | طراحی تفصیلی (فاز دو) | Everything needed to build, coordinated between disciplines                | Plans, elevations, sections, details (DWG), calculation notes (CAL), schedules, MTO, final model |
 
 Comments that belong to a later phase go under "Notes for the next phase" in the
 comment sheet, not in the comments table.
@@ -66,10 +66,41 @@ Add new codes here as they appear in real document numbers.
 | Code | Meaning                          | What the reviewer may expect                                  |
 |------|----------------------------------|---------------------------------------------------------------|
 | IFA  | Issued for Approval              | A complete design for its phase; open points must be listed    |
-| AFD  | Approved for Design (meaning to be confirmed) | An approved concept that the next phase builds on |
+| AFD  | Approved for Design (probable; to be confirmed) | An approved concept that the next phase builds on |
 | IFC  | Issued for Construction          | Everything needed to build, coordinated with other disciplines |
 | AFC  | Approved for Construction        | Final, approved issue; normally no further comments            |
 
 The revision number (00, 01, 02 ...) counts submissions. A document at Rev 02 or higher
 has a comment history: read the previous comment sheets and check that every earlier
 comment was closed.
+
+## Persian phase names
+
+Iranian practice names the design phases فاز صفر (CD), فاز یک (BD) and فاز دو (DD).
+A Basic Design report that says details "will be given in phase two" is deferring to
+Detail Design, which is normal; one that calls itself a phase-zero report is
+mislabelled. Do not mistake «فاز یک» in a BD document for a later phase.
+
+## Comment sheets are MDR documents
+
+The client's comment sheet has its own number, with discipline `PM` and type `CS`
+(e.g. `XXX-YY-BD-PM-CS-NNNN`). Its revision follows the reviewed document's round.
+
+## Re-issue after approval
+
+After APP, the designer re-issues the document at the next revision with POI `AFD`
+(after a CD review) or `AFC` (after BD/DD), and the client stamps it. The technical
+content stays the same. The cover and title block are replaced with the client's
+template, and the document number is corrected. This is why number and title-block
+errors are not raised as comments. <!-- el-002 -->
+
+## Read the previous phase's report
+
+The client reviews a phase report against the approved report of the phase before it.
+Ask the user for that report (for a BD report, the approved CD report of the same
+discipline) and check two things:
+- Decisions and values the earlier report set (design conditions, pressure regimes,
+  system choices) are carried forward. One that was dropped is a comment.
+- The report is not just the earlier report under a new number. Content that did not
+  move forward is a phase-completeness comment.
+<!-- el-001, el-002, me-001 -->
