@@ -1,0 +1,34 @@
+# MDR phases: the registry every phase skill is generated from.
+#
+# Fill this in from the real MDRs, not from general EPC knowledge: phase names and
+# boundaries differ between companies, and a wrong phase means wrong review scope.
+# After adding or editing a phase, run:
+#
+#   python3 scripts/new_phase.py <id>      # one phase
+#   python3 scripts/new_phase.py --all     # every phase that has no skill yet
+#
+# Fields:
+#   id                    short, lowercase, hyphens. The skill folder is skills/phase-<id>/
+#   order                 position in the project lifecycle (1, 2, 3 ...)
+#   name_en / name_fa     the phase name as the MDR writes it, in both languages
+#   aliases               other names, codes or abbreviations the MDRs use for it
+#   purpose               one or two sentences: what this phase must settle
+#   issue_purposes        the issue codes documents carry in this phase (IFR, IFA, IFC ...)
+#   typical_documents     document types expected in this phase (see shared/disciplines.md)
+#   out_of_scope          what reviewers should NOT ask for yet (prevents over-commenting)
+
+phases: []
+
+# Example (delete once real phases are in):
+#
+# - id: example-phase
+#   order: 1
+#   name_en: Example phase
+#   name_fa: فاز نمونه
+#   aliases: []
+#   purpose: >
+#     What this phase must settle.
+#   issue_purposes: [IFR, IFA]
+#   typical_documents: [DWG, CAL, SPC, RPT]
+#   out_of_scope: >
+#     What belongs to later phases.
