@@ -5,7 +5,7 @@ description: >-
   reply sheets, so the skills can later be scored against reality. Use when the user
   wants to add a document with its real comments for training or calibration
   («یه کیس جدید بساز»، «این مدرک و کامنت‌هاش رو اضافه کن برای آموزش»).
-argument-hint: "<phase> <discipline> [submission file] [comment sheet] [reply sheet]"
+argument-hint: "<discipline> [submission file] [comment sheet] [reply sheet]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/new_case.py *)
 ---
 
@@ -13,8 +13,18 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/new_case.py *)
 
 Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Arguments: `$ARGUMENTS`
 
-1. Work out from the arguments and the user's message: phase id (must be in
-   `phases.yaml`), discipline code (`shared/disciplines.md`), document type, and which
+If the user has an MDL history export and wants to know which rounds to use, run
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mdl_history.py "<export>.xlsx" --out
+private/mdl/case-candidates.md` and help them choose: prefer COM / REJ rounds, spread
+across different documents, plus a few APP rounds to test over-commenting.
+
+Files usually wait in `private/inbox/<round>/` with `submission/`, `comments/` and
+`next/` subfolders. `next/` (the following transmittal: revised document and replies)
+goes to `--replies`.
+
+1. Work out from the arguments and the user's message: the discipline (id, code or
+   alias from `disciplines.yaml`), design phase, document type, POI, revision,
+   project, and which
    file is the submission, which is the client's comment sheet, which is the
    contractor's reply sheet. If a file's role is unclear, ask: do not open the comment
    or reply files to find out, because that would break the blind rule for this case.
@@ -22,11 +32,12 @@ Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Arguments: `$ARGUMENTS`
 2. Run:
 
    ```bash
-   python3 ${CLAUDE_PLUGIN_ROOT}/scripts/new_case.py --phase <id> --discipline <CODE> \
-     --doc-type <TYPE> --submission <file> --comments <file> --replies <file>
+   python3 ${CLAUDE_PLUGIN_ROOT}/scripts/new_case.py --discipline <CODE> \
+     --design-phase <CD|BD|DD> --doc-type <TYPE> --poi <IFA|IFC> --rev <NN> \
+     --project "<name>" --submission <file> --comments <file> --replies <file>
    ```
 
-   `--holdout auto` (the default) makes every fifth case of a phase a holdout case.
+   `--holdout auto` (the default) makes every fifth case of a discipline a holdout case.
 3. Tell the user the case id, whether it is a holdout, and the next step: open a
    **new session** and run the review (and/or reply) skill on the case id, then
    calibrate it.

@@ -12,6 +12,15 @@ sheets during calibration; the project's own usage beats this list.
 | Comment sheet                         | برگه‌ی نظرات / کامنت‌شیت            |
 | Transmittal                           | ترنسمیتال / نامه‌ی ارسال مدارک      |
 | Revision                              | ویرایش                             |
+| Purpose of issue (POI)                | هدف از ارسال                       |
+| Approved for Construction (AFC)       | تأییدشده برای اجرا                  |
+| Approved for Design (AFD)             | تأییدشده برای طراحی                 |
+| Approved (APP)                        | تأیید شد                           |
+| Commented (COM)                       | دارای نظر                          |
+| Rejected (REJ)                        | رد شد                              |
+| Conceptual Design (CD)                | طراحی مفهومی                       |
+| Basic Design (BD)                     | طراحی پایه                         |
+| Detail Design (DD)                    | طراحی تفصیلی                       |
 | Issued for Review (IFR)               | جهت بررسی                          |
 | Issued for Approval (IFA)             | جهت تأیید                          |
 | Issued for Construction (IFC)         | جهت اجرا                           |

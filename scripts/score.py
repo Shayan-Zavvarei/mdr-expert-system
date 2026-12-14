@@ -3,7 +3,7 @@
 
 Usage:
   python3 scripts/score.py add cases/<id>/calibration.json   # append one row to eval/scores.csv
-  python3 scripts/score.py report [--by phase|discipline|doc_type]
+  python3 scripts/score.py report [--by discipline|design_phase|doc_type|poi]
 
 calibration.json is written by the calibrate skill. Reviewer mode:
   {"case": "...", "mode": "reviewer", "counts": {"real": 0, "claude": 0, "matched": 0,
@@ -31,7 +31,7 @@ from _common import PLUGIN_ROOT, load_yaml, skill_version  # noqa: E402
 
 SCORES = PLUGIN_ROOT / "eval" / "scores.csv"
 FIELDS = [
-    "date", "case", "phase", "discipline", "doc_type", "mode", "holdout", "skill_version",
+    "date", "case", "discipline", "design_phase", "doc_type", "poi", "mode", "holdout", "skill_version",
     "n_real", "n_claude", "matched", "partial", "missed", "not_inferable",
     "valid_extra", "invalid", "trivial",
     "recall", "recall_inferable", "precision", "major_recall", "code_match",
@@ -54,9 +54,10 @@ def add(cal_path: Path) -> None:
     row.update({
         "date": dt.date.today().isoformat(),
         "case": cal["case"],
-        "phase": meta.get("phase", ""),
         "discipline": meta.get("discipline", ""),
+        "design_phase": meta.get("design_phase", ""),
         "doc_type": meta.get("doc_type", ""),
+        "poi": meta.get("poi", ""),
         "mode": cal["mode"],
         "holdout": int(bool(meta.get("holdout"))),
         "skill_version": cal.get("skill_version") or skill_version(),
@@ -142,7 +143,7 @@ def main() -> None:
     a = sub.add_parser("add")
     a.add_argument("calibration_json")
     r = sub.add_parser("report")
-    r.add_argument("--by", default="phase", choices=["phase", "discipline", "doc_type"])
+    r.add_argument("--by", default="discipline", choices=["discipline", "design_phase", "doc_type", "poi"])
     args = ap.parse_args()
     if args.cmd == "add":
         add(Path(args.calibration_json))

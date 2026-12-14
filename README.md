@@ -9,13 +9,13 @@ A Claude Code plugin with skills that work on the deliverables listed in the
 
 Both skills work in Persian and English. The plugin also contains the tools to make
 them better over time: each review is compared with the **real** comment sheet for
-the same document, and the differences become lessons in a specialist skill per MDR
-phase.
+the same document, and the differences become lessons in a specialist skill per
+discipline: Architectural, Structure, Mechanical and Electrical.
 
 ## How the skills improve
 
 Claude's model does not change. What improves is the knowledge in this repo: the
-phase checklists, the comment and reply patterns, and the lessons. The loop:
+discipline checklists, the comment and reply patterns, and the lessons. The loop:
 
 ```
 1. new-case    put a real submitted document and its real comment/reply sheets in cases/
@@ -37,25 +37,29 @@ Two rules keep the numbers honest:
 
 ```
 .claude-plugin/          plugin and marketplace manifests
-phases.yaml              the MDR phases: the registry phase skills are built from
+disciplines.yaml         the disciplines: the registry discipline skills are built from
 skills/
   review/                reviewer mode (comments on a document)
   reply/                 responder mode (answers to comments)
   calibrate/             compare with real sheets, score, propose lessons
   new-case/              create a calibration case
-  new-phase/             add phases and generate their skills
+  new-discipline/        add a discipline and generate its skill
   score/                 progress report
-  phase-<id>/            one specialist knowledge skill per phase (generated)
-shared/                  procedure and knowledge common to every phase
-templates/phase-skill/   template a phase skill is generated from
-scripts/                 extraction, case and phase scaffolding, scoring
+  architectural/         specialist knowledge per discipline (generated, then grown
+  structural/              by calibration): scope, codes, checklist, comment and
+  mechanical/              reply patterns, lessons
+  electrical/
+shared/                  procedure and knowledge common to every discipline
+templates/discipline-skill/  template a discipline skill is generated from
+scripts/                 extraction, MDL history, case and discipline scaffolding, scoring
 eval/scores.csv          scores, numbers only
 cases/                   real documents: local only, git-ignored
+private/                 MDL exports, candidate lists, inbox: local only, git-ignored
 ```
 
 ## Setup
 
-Requirements: Claude Code, Python 3.10+, `pip install pyyaml pypdf`.
+Requirements: Claude Code, Python 3.10+, `pip install pyyaml pypdf openpyxl`.
 
 Working on the skills (calibration writes into this repo, so work from here):
 
@@ -65,7 +69,7 @@ claude --plugin-dir .
 ```
 
 Skills are then available as `/mdr-review:review`, `/mdr-review:reply`,
-`/mdr-review:calibrate`, `/mdr-review:new-case`, `/mdr-review:new-phase` and
+`/mdr-review:calibrate`, `/mdr-review:new-case`, `/mdr-review:new-discipline` and
 `/mdr-review:score`. `review` and `reply` also start on their own when you hand Claude
 a document and ask for comments or replies.
 
@@ -79,14 +83,14 @@ Using the skills from other projects, without editing them:
 ## Typical session
 
 ```
-/mdr-review:new-case <phase-id> STR  ~/docs/S-102_rev1.pdf  ~/docs/CRS_S-102.docx  ~/docs/reply_S-102.docx
-# → created cases/<phase-id>-str-001
+/mdr-review:new-case STR  ~/mdr-inbox/case1/submission.pdf  ~/mdr-inbox/case1/comments.pdf  ~/mdr-inbox/case1/reply.pdf
+# → created cases/str-001
 
 # new session
-/mdr-review:review <phase-id>-str-001
+/mdr-review:review str-001
 
 # then
-/mdr-review:calibrate <phase-id>-str-001
+/mdr-review:calibrate str-001
 /mdr-review:score
 ```
 
@@ -100,7 +104,9 @@ values.
 ## Status
 
 - [x] Plugin skeleton, review / reply / calibrate procedure, scoring
-- [ ] Real MDR phases in `phases.yaml` and their generated phase skills
-- [ ] Real review status codes and discipline codes in `shared/`
+- [x] Four discipline skills: Architectural, Structure, Mechanical, Electrical
+- [ ] Real review status codes in `shared/review-codes.md` and document type codes in
+      `shared/document-types.md`
 - [ ] The company's comment sheet template in `shared/output-formats.md`
 - [ ] First calibrated cases per discipline
+- [ ] First version of each discipline checklist

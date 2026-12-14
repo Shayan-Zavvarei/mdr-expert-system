@@ -1,25 +1,25 @@
 # Review status codes
 
-> **Placeholder.** These are the codes most EPC and building projects use. Replace
-> them with the exact codes and wording from the user's projects once a real comment
-> sheet is available. If different clients use different code sets, add one section
-> per client and say how to tell them apart.
+These are the status values in the company's MDR. The meanings and next steps are
+inferred from the MDR and still need confirming against a real comment sheet.
 
-| Code | Meaning (en)                                   | معنی (fa)                              | Next step for the contractor              |
-|------|------------------------------------------------|----------------------------------------|-------------------------------------------|
-| A    | Approved / No comment                          | تأیید، بدون نظر                         | Proceed; issue next status if needed      |
-| B    | Approved with comments, incorporate & proceed  | تأیید مشروط، نظرات اعمال شود             | Proceed; incorporate in next revision     |
-| C    | Not approved, revise and resubmit              | رد، اصلاح و ارسال مجدد                  | Do not proceed; resubmit                   |
-| D    | For information / Reviewed, no approval needed | جهت اطلاع                              | No action unless comments are given        |
+| Status           | Meaning (en)                              | معنی (fa)                         | Next step for the document owner                    |
+|------------------|-------------------------------------------|-----------------------------------|-----------------------------------------------------|
+| APP              | Approved                                  | تأیید شد                          | Proceed; issue the next POI when due                |
+| COM              | Commented: approval withheld until comments are addressed | دارای نظر (کامنت‌دار)  | Reply to every comment, revise, resubmit next Rev   |
+| REJ              | Rejected                                  | رد شد                             | Rework the design and resubmit                       |
+| Stamped as AFC   | Approved and stamped for construction     | مهر «تأیید برای اجرا» خورد         | Final; no further action                             |
 
-## Choosing a code
+## Choosing a status (reviewer mode)
 
-- No Major comments and few Minor → A or B.
-- Minor comments only → B.
-- Any Major comment that changes the design or scope → C.
-- Documents issued for information only → D, regardless of comments.
+- No Major comments and nothing that changes the design → APP.
+- Comments that must be addressed, design basically sound → COM.
+- The design is wrong in a way that needs rework, the scope is missing, or earlier
+  Major comments were ignored again → REJ.
+- Do not recommend "Stamped as AFC" from a review: it is the final stamp on an issue
+  that is already approved, not a review outcome.
 
-When the real code differs from the recommended one in calibration, record why in
-the phase's lessons: code choice is often a matter of the client's habits (some
-clients never give A on a first submission), and that is exactly what calibration is
-for.
+When the real status differs from the recommended one in calibration, record why in
+the discipline skill's lessons: status choice is often a matter of the client's
+habits (for example, never approving a first submission), and that is exactly what
+calibration is for.

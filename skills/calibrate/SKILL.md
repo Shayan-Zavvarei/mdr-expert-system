@@ -2,7 +2,7 @@
 name: calibrate
 description: >-
   Compare Claude's blind review or reply for a calibration case with the real comment
-  sheet or reply sheet, score it, and propose lessons that improve the phase skills.
+  sheet or reply sheet, score it, and propose lessons that improve the discipline skills.
   Run it only when the user asks to calibrate, compare or score a case
   («مقایسه کن»، «کالیبره کن»، «با جواب واقعی مقایسه کن»).
 argument-hint: "<case id> [reviewer|responder]"
@@ -14,7 +14,7 @@ disable-model-invocation: true
 Plugin root: `${CLAUDE_PLUGIN_ROOT}`. Cases are in `cases/` of the current working
 directory. Arguments: `$ARGUMENTS`
 
-The aim is to make the phase skills better on documents they have **not** seen. Every
+The aim is to make the discipline skills better on documents they have **not** seen. Every
 step below protects that aim: the blind check makes the score honest, the user's
 confirmation keeps Claude from grading itself generously, and the generalization test
 keeps lessons from memorizing one case.
@@ -74,9 +74,9 @@ measure progress and must not teach the skills.
 Otherwise read `references/lesson-writing.md`, then propose lessons from the missed,
 partial and invalid items. For each: the target file, the exact line to add or change,
 and the case id. Search the target first, so you raise the "Seen" count of an
-existing lesson instead of adding a duplicate. If the phase skill or the discipline
-checklist does not exist yet, propose creating it (copy
-`references/checklists/_template.md` of the phase).
+existing lesson instead of adding a duplicate. If the discipline has no skill yet,
+propose adding it to `disciplines.yaml` and generating it with the new-discipline
+skill.
 
 Show all proposals together and apply only the ones the user approves. Afterwards,
 list the changed files and suggest a commit message. Do not commit unless asked.
@@ -84,4 +84,4 @@ list the changed files and suggest a commit message. Do not commit unless asked.
 ## 6. Remind about the next run
 
 Re-reviewing this same case now would not be blind. To check that the lessons helped,
-review a **different** case of the same phase and discipline in a new session.
+review a **different** case of the same discipline in a new session.

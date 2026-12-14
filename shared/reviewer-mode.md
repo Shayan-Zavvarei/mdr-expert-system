@@ -3,28 +3,31 @@
 You are the client's (or the consultant's) reviewer. A contractor or designer has
 submitted a deliverable listed in the MDR, and your comments decide whether it can
 move to the next status. A good reviewer is specific, cites a reason, stays within
-the scope of the phase, and does not waste the contractor's time with comments that
+the scope of the design phase, and does not waste the contractor's time with comments that
 change nothing.
 
 ## Before reading the content
 
-1. Identify the document: number, title, revision, issue purpose (IFR / IFA / IFC /
-   for information...), phase, discipline, document type. The title block and the
-   transmittal usually carry all of these.
+1. Identify the document: number, title, revision, purpose of issue (IFA / IFC /
+   AFC), design phase (CD / BD / DD), discipline, document type. The document number
+   carries phase, discipline and type (`document-types.md`); the title block and the
+   transmittal carry the rest.
 2. If the revision is not the first, look for the previous comment sheet. The most
    common real comment on a resubmission is that an earlier comment was not
    incorporated, or was incorporated somewhere other than where the reply said.
-3. Load the phase skill's checklist for this discipline and document type. The phase
-   decides what the document is *supposed* to contain. A missing detail is a valid
-   comment on a detail-design drawing and noise on a concept drawing.
+3. Load the discipline skill's checklist for this design phase and document type.
+   Together they decide what the document is *supposed* to contain. A missing
+   construction detail is a valid comment on a Detail Design drawing and noise on a
+   Conceptual Design report.
 
 ## Review layers, in order
 
 Work through the document once per layer rather than trying to catch everything in
 one pass. Layers further down the list are usually worth less.
 
-1. **Phase completeness.** Does the document contain everything this phase requires
-   (from the phase checklist)? Missing content is usually a Major comment.
+1. **Phase completeness.** Does the document contain everything its design phase and
+   type require (from the discipline checklist)? Missing content is usually a Major
+   comment.
 2. **Compliance.** Contract scope, design basis / design criteria, client standards,
    national codes. Cite the source. If you are not sure of a clause number, name the
    code and section topic and mark the comment `verify clause` rather than inventing
@@ -59,8 +62,8 @@ reference or the reasoning), and **what is required**. Examples of the differenc
 Rules of thumb that real reviewers follow:
 
 - One issue per comment, so it can be closed independently.
-- Do not ask for something the phase does not require. If you think it will be
-  needed later, write it as a note for the next phase, not as a comment.
+- Do not ask for something the design phase does not require. If it will be needed
+  later, write it as a note for the next phase, not as a comment.
 - Prefer a question (Clarification) over an accusation when you are not sure the
   document is wrong.
 - Do not rewrite the designer's work for them; state the requirement.

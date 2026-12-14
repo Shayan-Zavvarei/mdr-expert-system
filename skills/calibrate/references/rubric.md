@@ -18,7 +18,7 @@ decide what to change in the skills:
 
 | Reason          | Meaning                                                                | Goes to            |
 |-----------------|------------------------------------------------------------------------|--------------------|
-| checklist-gap   | A check that belongs in the phase checklist was not there               | checklist          |
+| checklist-gap   | A check that belongs in the discipline checklist was not there               | checklist          |
 | knowledge-gap   | A code requirement or technical rule Claude did not apply               | checklist / lesson |
 | reviewer-habit  | What this client or reviewer always asks for, not a technical necessity | lessons.md         |
 | missed-in-doc   | The information was in the document; Claude read past it                | review procedure   |
@@ -29,7 +29,7 @@ Then go through **Claude's** comments that matched nothing:
 | Label        | When                                                                    |
 |--------------|-------------------------------------------------------------------------|
 | valid-extra  | A correct, useful comment the real reviewer did not make                |
-| invalid      | Wrong, out of phase scope, unsupported, or a fabricated reference       |
+| invalid      | Wrong, beyond the design phase, unsupported, or a fabricated reference       |
 | trivial      | Correct but not worth a reviewer's time                                 |
 
 Claude only *proposes* valid-extra / invalid / trivial. The user decides, because the

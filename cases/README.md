@@ -6,14 +6,14 @@ sheets are confidential: they stay on this machine and never go to GitHub.
 Create a case with:
 
 ```bash
-python3 scripts/new_case.py --phase <phase-id> --discipline <code> [--doc-type <type>] [--holdout]
+python3 scripts/new_case.py --discipline <code> [--design-phase CD|BD|DD] [--doc-type <type>] [--poi IFA] [--rev 01] [--project <name>]
 ```
 
 ## Layout of one case
 
 ```
 cases/<case-id>/
-├── case.yaml          metadata: phase, discipline, doc type, language, holdout flag
+├── case.yaml          metadata: discipline, design phase, doc type, POI, rev, project, holdout
 ├── submission/        the document as it was submitted (PDF / Word)
 ├── actual/
 │   ├── comments/      the real comment sheet (CRS) or marked-up PDF from the client

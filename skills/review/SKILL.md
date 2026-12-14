@@ -10,7 +10,7 @@ description: >-
   approved, even if they never say "review": «این مدرک رو بررسی کن»، «کامنت بده»،
   «نظراتت رو روی این نقشه بنویس»، «کامنت‌شیت آماده کن»، «قابل تأییده؟». To answer
   comments someone else made, use the reply skill instead.
-argument-hint: "<document path | case id> [phase] [discipline]"
+argument-hint: "<document path | case id> [discipline]"
 ---
 
 # Review a deliverable (reviewer mode)
@@ -35,11 +35,12 @@ Arguments: `$ARGUMENTS`
 
 ## 2. Identify the document
 
-From the title block, cover page or transmittal: document number, title, revision,
-issue purpose, discipline, document type, language. Then the **phase**: match it
-against `phases.yaml` (names, aliases, issue purposes). If the phase is ambiguous,
-ask the user one short question rather than guessing, because the phase sets what may
-be commented on.
+From the document number, title block, cover page or transmittal: number, title,
+revision, purpose of issue, **design phase**, **discipline**, document type, language.
+The number carries phase, discipline and type (`shared/document-types.md`); match the
+discipline code against `disciplines.yaml`. If it is ambiguous, ask the user one short question
+rather than guessing. A document that spans disciplines (e.g. a coordination drawing)
+is reviewed with each relevant discipline skill.
 
 ## 3. Load what you need, and only that
 
@@ -48,10 +49,10 @@ be commented on.
   it is available.
 - `shared/reading-documents.md`: how to read PDF / Word.
 - `shared/review-codes.md` and `shared/output-formats.md`.
-- The phase skill `skills/phase-<id>/`: its SKILL.md, then the discipline checklist,
-  `comment-patterns.md` and `lessons.md` under its `references/`. If no phase skill
-  exists yet, say so and continue with the shared files and
-  `shared/disciplines.md`.
+- `shared/document-types.md`: numbering, and what each design phase must deliver.
+- The discipline skill `skills/<id>/`: its SKILL.md, then `checklist.md`,
+  `comment-patterns.md` and `lessons.md` under its `references/`. If the discipline
+  has no skill, say so and continue with the shared files.
 - `shared/glossary.fa-en.md` when writing in Persian or translating terms.
 
 ## 4. Review

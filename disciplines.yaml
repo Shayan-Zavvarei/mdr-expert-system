@@ -1,0 +1,89 @@
+# Disciplines: the registry every specialist skill is generated from.
+#
+# These match the categories of the company's correspondence system and MDR
+# (Architectural, Electrical, Mechanical, Structure). `code` is the discipline field of
+# the document number (see shared/document-types.md). After adding or editing one, run:
+#
+#   python3 scripts/new_discipline.py <id>     # one discipline
+#   python3 scripts/new_discipline.py --all    # every discipline without a skill yet
+#
+# Fields:
+#   id                 skill folder name: skills/<id>/  (lowercase, hyphens)
+#   code               the discipline code in document numbers; also the case id prefix
+#   name_en / name_fa  as the company writes them
+#   aliases            other names the documents or letters use
+#   scope              what this discipline's documents cover
+#   references         governing codes and standards (verify the edition the project uses)
+#   typical_documents  document type codes, see shared/document-types.md
+
+disciplines:
+  - id: architectural
+    code: AR
+    name_en: Architectural
+    name_fa: معماری
+    aliases: [Architecture, ARC]
+    scope: >
+      Site plan, floor plans, elevations, sections, details, door and window
+      schedules, finishes, fire compartments and means of egress, accessibility,
+      vertical circulation, facade, coordination with structure and MEP.
+    references:
+      - Mabhas 3 (fire protection)
+      - Mabhas 4 (general building requirements)
+      - Mabhas 15 (elevators and escalators)
+      - Mabhas 18 (acoustic insulation)
+      - Mabhas 19 (energy saving)
+      - Mabhas 20 (signage)
+      - Municipality building and zoning rules
+    typical_documents: [DWG, RP, MTO]
+
+  - id: structural
+    code: ST
+    name_en: Structure
+    name_fa: سازه
+    aliases: [Structural, STR]
+    scope: >
+      Structural system, loads, analysis and design, foundations, concrete and
+      steel members, connections, calculation notes, structural drawings and
+      schedules, geotechnical inputs.
+    references:
+      - Mabhas 6 (loads)
+      - Mabhas 7 (foundations and geotechnics)
+      - Mabhas 8 (masonry)
+      - Mabhas 9 (concrete)
+      - Mabhas 10 (steel)
+      - Standard 2800 (seismic design)
+    typical_documents: [DWG, CAL, RP]
+
+  - id: mechanical
+    code: ME
+    name_en: Mechanical
+    name_fa: مکانیک (تأسیسات مکانیکی)
+    aliases: [MEC, HVAC, Plumbing]
+    scope: >
+      HVAC, heating and cooling plant, ventilation and smoke control, plumbing and
+      drainage, fire fighting, gas piping, equipment selection and schedules,
+      riser diagrams, calculation notes.
+    references:
+      - Mabhas 14 (mechanical installations)
+      - Mabhas 16 (sanitary installations)
+      - Mabhas 17 (gas piping)
+      - Mabhas 3 (fire protection: fire fighting systems)
+      - Mabhas 19 (energy saving)
+      - NFPA / ASHRAE where the contract specifies them
+    typical_documents: [DWG, DIA, CAL, RP]
+
+  - id: electrical
+    code: EL
+    name_en: Electrical
+    name_fa: برق (تأسیسات برقی)
+    aliases: [ELE, Electric]
+    scope: >
+      Power distribution, single-line diagrams, panels and load schedules, lighting,
+      earthing and lightning protection, emergency power, low current systems (fire
+      alarm, CCTV, data, intercom, BMS), elevator power, calculation notes.
+    references:
+      - Mabhas 13 (electrical installations)
+      - Mabhas 3 (fire protection: fire alarm, emergency lighting)
+      - Mabhas 19 (energy saving)
+      - Utility company (Tavanir / local distribution) requirements
+    typical_documents: [DWG, DIA, CAL, RP]

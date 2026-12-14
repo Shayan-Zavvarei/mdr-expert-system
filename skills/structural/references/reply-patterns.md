@@ -1,6 +1,6 @@
-# Reply patterns: {{name_en}} ({{name_fa}})
+# Reply patterns: Structure (سازه)
 
-How real contractors reply to comments in this phase, and which replies closed the
+How real contractors reply to comments in this discipline, and which replies closed the
 comment in one round. Filled from real reply sheets during calibration. No
 project-identifying details.
 

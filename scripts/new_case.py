@@ -2,13 +2,16 @@
 """Create a calibration case folder under cases/ and copy the files into it.
 
 Usage:
-  python3 scripts/new_case.py --phase <id> --discipline STR \
-      [--doc-type DWG] [--language fa|en|mixed] [--holdout auto|yes|no] \
+  python3 scripts/new_case.py --discipline STR \
+      [--design-phase CD|BD|DD] [--doc-type DWG] [--poi IFA] [--project NAME] \
+      [--language fa|en|mixed] [--holdout auto|yes|no] \
       [--submission FILE ...] [--comments FILE ...] [--replies FILE ...]
 
-Case ids look like <phase>-<discipline>-<nnn>, e.g. detail-str-004.
-With --holdout auto (the default) every fifth case of a phase is a holdout case.
+--discipline accepts the id, code or any alias from disciplines.yaml.
+Case ids look like <code>-<nnn>, e.g. str-004.
+With --holdout auto (the default) every fifth case of a discipline is a holdout case.
 The folder is created in ./cases of the current directory unless --cases-dir is given.
+case.yaml stays local (cases/ is git-ignored), so the project name may go in it.
 """
 
 from __future__ import annotations
@@ -21,17 +24,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import dump_yaml, load_phases  # noqa: E402
+from _common import dump_yaml, find_discipline, load_disciplines  # noqa: E402
 
 
-def next_number(cases_dir: Path, prefix: str) -> int:
+def existing_numbers(cases_dir: Path, prefix: str) -> list[int]:
     pattern = re.compile(rf"^{re.escape(prefix)}-(\d{{3}})$")
-    nums = [int(m.group(1)) for d in cases_dir.glob(f"{prefix}-*") if (m := pattern.match(d.name))]
-    return max(nums, default=0) + 1
-
-
-def count_phase_cases(cases_dir: Path, phase: str) -> int:
-    return sum(1 for d in cases_dir.glob(f"{phase}-*") if (d / "case.yaml").exists())
+    return [int(m.group(1)) for d in cases_dir.glob(f"{prefix}-*") if (m := pattern.match(d.name))]
 
 
 def copy_in(files: list[str], dest: Path) -> list[str]:
@@ -48,32 +46,36 @@ def copy_in(files: list[str], dest: Path) -> list[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--phase", required=True)
-    ap.add_argument("--discipline", required=True, help="discipline code, e.g. STR, ARC, MEC")
-    ap.add_argument("--doc-type", default="", help="DWG, CAL, SPC, RPT, DS, ...")
+    ap.add_argument("--discipline", required=True, help="id, code or alias, e.g. STR, structural, Structure")
+    ap.add_argument("--design-phase", default="", choices=["", "CD", "BD", "DD"], help="Conceptual / Basic / Detail design")
+    ap.add_argument("--doc-type", default="", help="DWG, DIA, RP, CAL, MTO ...")
+    ap.add_argument("--poi", default="", help="purpose of issue: IFA, IFC, AFC")
+    ap.add_argument("--rev", default="", help="revision that was reviewed, e.g. 01")
+    ap.add_argument("--project", default="", help="local label only; never leaves this machine")
     ap.add_argument("--language", default="", choices=["", "fa", "en", "mixed"])
     ap.add_argument("--holdout", default="auto", choices=["auto", "yes", "no"])
     ap.add_argument("--submission", nargs="*", default=[])
-    ap.add_argument("--comments", nargs="*", default=[], help="real comment sheet(s) / marked-up PDF")
-    ap.add_argument("--replies", nargs="*", default=[], help="real reply sheet(s)")
+    ap.add_argument("--comments", nargs="*", default=[], help="real comment sheet(s) / letter / marked-up PDF")
+    ap.add_argument("--replies", nargs="*", default=[], help="real reply sheet(s) / letter")
     ap.add_argument("--cases-dir", default="cases")
     args = ap.parse_args()
 
-    phase_ids = {p.get("id") for p in load_phases()}
-    if phase_ids and args.phase not in phase_ids:
-        sys.exit(f"Unknown phase {args.phase!r}. Known: {', '.join(sorted(phase_ids))}")
-    if not phase_ids:
-        print("warning: phases.yaml is empty; the phase id is not checked.", file=sys.stderr)
+    disc = find_discipline(args.discipline)
+    if disc is None:
+        known = ", ".join(f"{d.get('code')} ({d.get('id')})" for d in load_disciplines())
+        sys.exit(f"Unknown discipline {args.discipline!r}. Known: {known}")
+    code = str(disc.get("code") or disc["id"]).upper()
 
     cases_dir = Path(args.cases_dir)
     cases_dir.mkdir(exist_ok=True)
-    disc = args.discipline.upper()
-    prefix = f"{args.phase}-{disc.lower()}"
-    case_id = f"{prefix}-{next_number(cases_dir, prefix):03d}"
+    prefix = code.lower()
+    nums = existing_numbers(cases_dir, prefix)
+    number = max(nums, default=0) + 1
+    case_id = f"{prefix}-{number:03d}"
     root = cases_dir / case_id
 
     if args.holdout == "auto":
-        holdout = (count_phase_cases(cases_dir, args.phase) + 1) % 5 == 0
+        holdout = (len(nums) + 1) % 5 == 0
     else:
         holdout = args.holdout == "yes"
 
@@ -86,9 +88,13 @@ def main() -> None:
     dump_yaml(
         {
             "id": case_id,
-            "phase": args.phase,
-            "discipline": disc,
+            "discipline": code,
+            "skill": disc["id"],
+            "design_phase": args.design_phase,
             "doc_type": args.doc_type.upper(),
+            "poi": args.poi.upper(),
+            "rev": args.rev,
+            "project": args.project,
             "language": args.language,
             "holdout": holdout,
             "created": dt.date.today().isoformat(),

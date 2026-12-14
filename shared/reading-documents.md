@@ -23,6 +23,13 @@ Scripts below are in `scripts/` under the plugin root.
 - If the docx skill is available, use it for anything the script does not cover
   (images inside the document, complex layouts).
 
+## Where comments and replies are
+
+In this company's flow the reviewer's comments arrive as the attachments of a comment
+transmittal, and the designer's replies arrive with the **next** revision, in the
+following transmittal from the designer (see `document-types.md`). A reply may be a
+separate reply sheet, a column added to the comment sheet, or a letter.
+
 ## Comment sheets
 
 A comment sheet (CRS) usually comes as a table in Word or Excel, sometimes as a

@@ -1,7 +1,9 @@
-# Real project documents and comment sheets are confidential.
+# Real project documents, comment sheets and MDL exports are confidential.
 # They live only on the local machine. Never commit them.
 cases/*
 !cases/README.md
+private/*
+!private/README.md
 
 # Local scratch and exports
 *.tmp

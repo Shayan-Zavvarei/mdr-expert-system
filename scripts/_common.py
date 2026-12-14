@@ -25,9 +25,20 @@ def dump_yaml(data, path: Path) -> None:
         yaml.safe_dump(data, f, allow_unicode=True, sort_keys=False)
 
 
-def load_phases() -> list[dict]:
-    data = load_yaml(PLUGIN_ROOT / "phases.yaml")
-    return data.get("phases") or []
+def load_disciplines() -> list[dict]:
+    data = load_yaml(PLUGIN_ROOT / "disciplines.yaml")
+    return data.get("disciplines") or []
+
+
+def find_discipline(key: str) -> dict | None:
+    """Look a discipline up by id, code, name or alias (case-insensitive)."""
+    k = key.strip().lower()
+    for d in load_disciplines():
+        names = [d.get("id", ""), str(d.get("code", "")), d.get("name_en", ""), d.get("name_fa", "")]
+        names += [str(a) for a in d.get("aliases") or []]
+        if k in (n.lower() for n in names):
+            return d
+    return None
 
 
 def skill_version() -> str:

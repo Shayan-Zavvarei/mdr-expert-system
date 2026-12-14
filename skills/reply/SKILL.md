@@ -10,7 +10,7 @@ description: >-
   «به این کامنت‌ها جواب بده»، «پاسخ کامنت‌ها رو بنویس»، «ریپلای شیت آماده کن»،
   «کارفرما این نظرات رو داده». To write comments on a document instead, use the review
   skill.
-argument-hint: "<case id | document path + comment sheet path> [phase]"
+argument-hint: "<case id | document path + comment sheet path> [discipline]"
 ---
 
 # Reply to comments (responder mode)
@@ -32,10 +32,12 @@ You need the document and the client's comments.
 - **File paths**: use them directly. If only the comment sheet is given, ask for the
   document too; replies written without reading the document are guesses.
 
-## 2. Identify the document and the phase
+## 2. Identify the document and the discipline
 
-As in the review skill: number, revision, discipline, document type, language, and
-the phase from `phases.yaml`. Note the status code the client gave.
+As in the review skill: number, revision, purpose of issue, design phase,
+discipline, document type, language. The document number carries phase, discipline
+and type (`shared/document-types.md`). Note the status the client gave (APP / COM /
+REJ, see `shared/review-codes.md`).
 
 ## 3. Load what you need
 
@@ -44,8 +46,9 @@ the phase from `phases.yaml`. Note the status code the client gave.
   it is available.
 - `shared/reading-documents.md`, especially the part on comment sheets.
 - `shared/output-formats.md`.
-- The phase skill `skills/phase-<id>/`: SKILL.md, the discipline checklist,
-  `reply-patterns.md` and `lessons.md`. If it does not exist yet, say so and continue.
+- The discipline skill `skills/<id>/`: its SKILL.md, then `checklist.md`,
+  `reply-patterns.md` and `lessons.md` under its `references/`. If the discipline has
+  no skill, say so and continue with the shared files.
 
 ## 4. Reply
 

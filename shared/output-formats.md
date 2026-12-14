@@ -6,7 +6,7 @@ Word or Excel only when the user asks; use the docx / xlsx skills for the file a
 the persian-writing skill for any Persian content (RTL layout, fonts, ZWNJ).
 
 If the project has its own comment sheet template, match its columns and order
-instead of these. Put a copy of it in the phase skill's `references/` once known.
+instead of these. Put a copy of it in `shared/` once known.
 
 ## Reviewer mode: comment sheet
 
@@ -16,10 +16,10 @@ instead of these. Put a copy of it in the phase skill's `references/` once known
 | Field             | Value                          |
 |-------------------|--------------------------------|
 | Document title    |                                |
-| Phase             |                                |
+| Design phase      | CD / BD / DD                   |
 | Discipline        |                                |
 | Document type     |                                |
-| Issue purpose     | IFR / IFA / ...                |
+| Purpose of issue  | IFA / IFC / AFC                |
 | Language          | fa / en                        |
 | Recommended code  | <code from review-codes.md>    |
 | Reason for code   | <one sentence>                 |
@@ -66,7 +66,7 @@ to a case folder, also save the table as `review.json` / `reply.json`:
 
 ```json
 {
-  "document": {"no": "", "rev": "", "phase": "", "discipline": "", "language": "fa"},
+  "document": {"no": "", "rev": "", "design_phase": "", "discipline": "", "doc_type": "", "poi": "", "language": "fa"},
   "recommended_code": "",
   "items": [
     {"no": 1, "location": "", "text": "", "reference": "", "severity": "Major", "confidence": "High"}
