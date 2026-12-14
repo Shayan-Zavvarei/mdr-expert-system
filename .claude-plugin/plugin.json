@@ -1,0 +1,7 @@
+{
+  "name": "mdr-review",
+  "version": "0.1.0",
+  "description": "Review MDR deliverables of building/EPC projects as the client, reply to comments as the contractor, and calibrate both against real comment sheets. Persian and English.",
+  "author": { "name": "mdr-review maintainers" },
+  "keywords": ["mdr", "epc", "document-review", "comment-sheet", "crs", "persian"]
+}

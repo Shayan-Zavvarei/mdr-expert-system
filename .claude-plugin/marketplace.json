@@ -1,0 +1,14 @@
+{
+  "name": "mdr-tools",
+  "description": "Claude Code skills for reviewing and answering MDR deliverables of building/EPC projects.",
+  "owner": {
+    "name": "mdr-review maintainers"
+  },
+  "plugins": [
+    {
+      "name": "mdr-review",
+      "source": "./",
+      "description": "Review MDR deliverables, reply to comments, and calibrate against real comment sheets."
+    }
+  ]
+}
