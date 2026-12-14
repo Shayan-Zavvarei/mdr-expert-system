@@ -1,0 +1,13 @@
+# Real project documents and comment sheets are confidential.
+# They live only on the local machine. Never commit them.
+cases/*
+!cases/README.md
+
+# Local scratch and exports
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+workspace/
+*-workspace/
